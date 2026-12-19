@@ -1,0 +1,362 @@
+/* 方針: 数字が主役。計測中は画面全体が青に切り替わる */
+:root {
+    color-scheme: light dark;
+    --bg: #e9ecf2;
+    --ink: #121521;
+    --muted: #555b6e;
+    --line: rgba(18, 21, 33, 0.22);
+    --primary: #2336d9;
+    --on-primary: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #10121a;
+        --ink: #eef0f8;
+        --muted: #a2a8bd;
+        --line: rgba(238, 240, 248, 0.24);
+        --primary: #8e9bff;
+        --on-primary: #0b0d17;
+    }
+}
+
+/* 計測中(app.ts がスタートボタンを disabled にしている間) */
+:root:has(#startBtn:disabled) {
+    color-scheme: dark;
+    --bg: #2336d9;
+    --ink: #ffffff;
+    --muted: #d5daff;
+    --line: rgba(255, 255, 255, 0.38);
+    --primary: #ffffff;
+    --on-primary: #1a2aae;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Archivo', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', sans-serif;
+    transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.container {
+    width: 100%;
+    max-width: 760px;
+    padding: 24px 20px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 24px;
+    text-align: center;
+}
+
+h1 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+}
+
+.stopwatch {
+    align-self: center;
+    container-type: inline-size;
+}
+
+.display {
+    font-size: 96px;
+    font-size: clamp(56px, 25cqi, 188px);
+    font-stretch: 68%;
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 440px;
+    margin: 56px auto 0;
+}
+
+.btn {
+    min-height: 56px;
+    padding: 0 8px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--ink);
+    background: transparent;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s, opacity 0.2s, transform 0.1s;
+}
+
+/* いま押すべきボタンだけを塗りつぶす */
+.btn-start:not(:disabled),
+:root:has(#startBtn:disabled) .btn-stop:not(:disabled) {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+}
+
+.btn:hover:not(:disabled) { border-color: var(--ink); }
+.btn:active:not(:disabled) { transform: scale(0.96); }
+
+.btn:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+
+.btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* 使い方説明 */
+.info {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.info summary {
+    width: fit-content;
+    margin: 0 auto;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+.info ul {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
+
+
+/* 方針: 数字が主役。計測中は画面全体が青に切り替わる */
+:root {
+    color-scheme: light dark;
+    --bg: #e9ecf2;
+    --ink: #121521;
+    --muted: #555b6e;
+    --line: rgba(18, 21, 33, 0.22);
+    --primary: #2336d9;
+    --on-primary: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #10121a;
+        --ink: #eef0f8;
+        --muted: #a2a8bd;
+        --line: rgba(238, 240, 248, 0.24);
+        --primary: #8e9bff;
+        --on-primary: #0b0d17;
+    }
+}
+
+/* 計測中(app.ts がスタートボタンを disabled にしている間) */
+:root:has(#startBtn:disabled) {
+    color-scheme: dark;
+    --bg: #2336d9;
+    --ink: #ffffff;
+    --muted: #d5daff;
+    --line: rgba(255, 255, 255, 0.38);
+    --primary: #ffffff;
+    --on-primary: #1a2aae;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Archivo', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', sans-serif;
+    transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.container {
+    width: 100%;
+    max-width: 760px;
+    padding: 24px 20px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 24px;
+    text-align: center;
+}
+
+h1 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+}
+
+.stopwatch {
+    align-self: center;
+    container-type: inline-size;
+}
+
+.display {
+    font-size: 96px;
+    font-size: clamp(56px, 25cqi, 188px);
+    font-stretch: 68%;
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 440px;
+    margin: 56px auto 0;
+}
+
+.btn {
+    min-height: 56px;
+    padding: 0 8px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--ink);
+    background: transparent;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s, opacity 0.2s, transform 0.1s;
+}
+
+/* いま押すべきボタンだけを塗りつぶす */
+.btn-start:not(:disabled),
+:root:has(#startBtn:disabled) .btn-stop:not(:disabled) {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+}
+
+.btn:hover:not(:disabled) { border-color: var(--ink); }
+.btn:active:not(:disabled) { transform: scale(0.96); }
+
+.btn:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+
+.btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* 使い方説明 */
+.info {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.info summary {
+    width: fit-content;
+    margin: 0 auto;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+.info ul {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+}
+
+/* ラップ */
+.laplist {
+    max-width: 440px;
+    margin: 28px auto 0;
+}
+
+#lapBtn {
+    display: block;
+    margin: 0 auto;
+    min-height: 44px;
+    padding: 0 28px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    background: transparent;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color 0.2s, opacity 0.2s, transform 0.1s;
+}
+
+#lapBtn:hover:not(:disabled) { border-color: var(--ink); }
+#lapBtn:active:not(:disabled) { transform: scale(0.96); }
+#lapBtn:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+#lapBtn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+#lapList {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    max-height: 176px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    text-align: left;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+}
+
+#lapList:empty { display: none; }
+
+#lapList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 11px 4px;
+    border-bottom: 1px solid var(--line);
+}
+
+#lapList li:first-child { border-top: 1px solid var(--line); }
+
+/* 新しい順に積む場合は最新(先頭)を強調 */
+#lapList li:first-child { font-weight: 600; }
+#lapList li > :first-child { color: var(--muted); font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}

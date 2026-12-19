@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>サッカーガチャ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<header class="header">
+    <div class="header-container">
+      <a href="#" class="logo">FOOTBALL</a>
+      
+      <!-- ハンバーガーボタン -->
+      <button class="hamburger" id="js-hamburger" aria-label="メニューを開く">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <!-- ナビゲーションメニュー -->
+      <nav class="nav" id="js-nav">
+        <ul class="nav-list">
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+<body>
+  <div class="gacha-container">
+    <h1>🔥 SPECIAL GACHA 🔥</h1>
+    
+    <!-- カードの表示エリア（最初は裏面） -->
+    <div class="card-stage">
+      <div class="card" id="gachaCard">
+        <!-- カードの裏面 -->
+        <div class="card-face card-back">
+          <div class="pattern">⚽</div>
+        </div>
+        <!-- カードの表面（結果表示） -->
+        <div class="card-face card-front" id="cardFront">
+          <div class="rarity" id="cardRarity">???</div>
+          <div class="player-name" id="cardName">???</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 操作ボタン -->
+    <button id="drawBtn" class="draw-btn">ガチャを引く！</button>
+  </div>
+
+  <!-- JavaScriptファイル（スクリプト） -->
+  <script src="app.ts"></script>
+</body>
+</html>

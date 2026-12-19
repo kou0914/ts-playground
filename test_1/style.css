@@ -1,0 +1,303 @@
+/* 全体のスタイリング */
+:root {
+  --main-color: #ffffff;
+  --accent-color: #ffffff;
+  --bg-blur: rgb(0, 115, 255);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #0f172a;
+    color: #ffffff;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding-top: 80px;
+  }
+  
+  .gacha-container {
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+  }
+  
+  h1 {
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  }
+  
+  /* 3Dカードの回転ステージ */
+  .card-stage {
+    perspective: 1000px;
+    width: 220px;
+    height: 320px;
+    margin: 0 auto 2.5rem;
+  }
+  
+  /* カード本体 */
+  .card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  
+  /* 回転アニメーション用クラス */
+  .card.is-flipped {
+    transform: rotateY(180deg);
+  }
+  
+  /* カードの表裏共通スタイル */
+  .card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+  }
+  
+  /* カード裏面（引く前） */
+  .card-back {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    border: 3px solid #64748b;
+  }
+  
+  .card-back .pattern {
+    font-size: 4rem;
+    opacity: 0.5;
+    animation: pulse 2s infinite ease-in-out;
+  }
+  
+  /* カード表面（結果表示）の修正 */
+.card-front {
+    background-color: #1e293b;
+    background-size: cover;          /* 画像をカードいっぱいに広げる */
+    background-position: center;     /* 画像を中央揃えにする */
+    border: 3px solid #94a3b8;
+    transform: rotateY(180deg);
+    padding: 1.5rem;
+    
+    /* ▼ 追加：画像の上から薄暗いグラデーションを重ねて、文字を読みやすくする */
+    background-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 15%, rgba(0, 0, 0, 0.1) 60%);
+    
+    /* ▼ 追加：名前やレア度を下部にキレイに配置するため */
+    justify-content: flex-end; 
+  }
+  
+  /* レア度と名前のレイアウト微調整 */
+  .rarity {
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    z-index: 2; /* 文字が画像の下に隠れないようにする */
+  }
+  
+  .player-name {
+    font-size: 1.8rem;
+    font-weight: bold;
+    z-index: 2;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8); /* 文字に影をつけて見やすく */
+  }
+  
+  /* レアリティ別の光る枠線（演出） */
+  .card-front[data-rarity="通常"] { border-color: #94a3b8; }
+  .card-front[data-rarity="ハイライト"] { border-color: #00ff37;}
+  .card-front[data-rarity="ショータイム"] {border-color: #2fb6ff; box-shadow: 0 0 20px rgb(109, 221, 255); }
+  .card-front[data-rarity="エピック"] { border-color: #9900ff; box-shadow: 0 0 25px rgb(255, 0, 251); }
+  .card-front[data-rarity="ビックタイム"] {
+    border-color: #ffee00;
+    animation: rainbow-glow 1.5s infinite alternate;
+  }
+  
+  /* ボタンのスタイリング */
+  .draw-btn {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+    transition: all 0.2s ease;
+  }
+  
+  .draw-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+  }
+  
+  .draw-btn:active {
+    transform: translateY(1px);
+  }
+  
+  /* 演出用のキーフレームアニメーション */
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+  }
+  
+  @keyframes rainbow-glow {
+    0% { box-shadow: 0 0 20px #f43f5e; }
+    50% { box-shadow: 0 0 30px #facc15; }
+    100% { box-shadow: 0 0 20px #38bdf8; }
+  }
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: var(--bg-blur);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 9, 133, 0.3);
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(242, 238, 238, 0.03);
+  }
+
+  .header-container {
+    max-width: 1200px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--main-color);
+    text-decoration: none;
+  }
+  
+  /* ナビゲーション（PCスタイル） */
+  .nav-list {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .nav-list a {
+    text-decoration: none;
+    color: var(--main-color);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+    position: relative;
+  }
+  
+  /* ホバー時に下線が伸びるアニメーション */
+  .nav-list a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--main-color);
+    transition: width 0.3s ease;
+  }
+  
+  .nav-list a:hover::after {
+    width: 100%;
+  }
+  
+  /* ハンバーガーボタン基本スタイル */
+  .hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    position: relative;
+    z-index: 1010;
+  }
+  
+  .hamburger span {
+    position: absolute;
+    left: 12px;
+    width: 24px;
+    height: 2px;
+    background-color: var(--main-color);
+    border-radius: 2px;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  }
+  
+  .hamburger span:nth-child(1) { top: 17px; }
+  .hamburger span:nth-child(2) { top: 23px; }
+  .hamburger span:nth-child(3) { top: 29px; }
+  
+  /* ハンバーガーボタン（ACTIVE時：×印に変形） */
+  .hamburger.is-active span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+  
+  .hamburger.is-active span:nth-child(2) {
+    opacity: 0;
+  }
+  
+  .hamburger.is-active span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+  
+  /* モバイル用スタイル */
+  @media (max-width: 768px) {
+    .hamburger {
+      display: block;
+    }
+  
+    .nav {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      height: 100vh;
+      background-color: rgba(0, 115, 255, 0.798);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  
+    /* メニュー展開時 */
+    .nav.is-active {
+      right: 0;
+    }
+  
+    .nav-list {
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+    }
+  
+    .nav-list a {
+      font-size: 1.5rem;
+    }
+  }
