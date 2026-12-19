@@ -1,2 +1,3 @@
 typescriptの授業課題:
 
+test_1とtest/timerは個人開発で作ったもの何ので気にしないでください
